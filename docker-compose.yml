@@ -1,0 +1,15 @@
+# First build the index:  docker compose run --rm chat docs-chatbot ingest --sitemap https://your-site/sitemap.xml --out /app/data/index.json
+services:
+  chat:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - chat-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  chat-data:
